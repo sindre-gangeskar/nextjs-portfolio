@@ -15,7 +15,6 @@ import type { SxProps } from "@mui/material";
 import type { VariantProp, ColorPaletteProp } from "@mui/joy";
 import { FaGlobe } from "react-icons/fa6";
 import { useMediaQuery } from "@mui/material";
-import { Theme } from "@emotion/react";
 export default function Project({
 	repo,
 	id,

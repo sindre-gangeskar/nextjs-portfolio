@@ -18,8 +18,7 @@ import { EmailRounded, LocationCityRounded } from "@mui/icons-material";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
-import { FaFilePdf } from "react-icons/fa6";
-import { LinkedInButton, ResumeButton } from "../home/Links";
+import { LinkedInButton } from "../home/Links";
 export default function Resume() {
 	useGSAP(() => {
 		const tl = gsap.timeline();
@@ -94,7 +93,6 @@ export default function Resume() {
 										contact@sindregangeskar.dev
 									</Button>
 									<LinkedInButton />
-									<ResumeButton />
 								</Stack>
 							</ListItem>
 							<ListItem>
