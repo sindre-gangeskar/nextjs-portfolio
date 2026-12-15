@@ -7,7 +7,9 @@ import {
 	CardContent,
 	CardOverflow,
 	Divider,
+	Theme,
 	Typography,
+	useColorScheme,
 } from "@mui/joy";
 import Image from "next/image";
 export default function TimelineItem({
@@ -16,6 +18,12 @@ export default function TimelineItem({
 	imgUrl,
 	description,
 }: TimelineProps) {
+	const softCornerRadius: string = '6em';
+	const scheme = useColorScheme();
+	const getShadow = (theme: Theme) => {
+		return scheme.mode === "light" ? `0px 0px 12px 2px ${theme.vars.palette.background.backdrop}` : null;
+	}
+
 	return (
 		<Box
 			component={"li"}
@@ -28,16 +36,18 @@ export default function TimelineItem({
 				"&:nth-of-type(even) > .timeline-item": {
 					gridColumn: "1/2",
 					justifySelf: "start",
+					borderTopRightRadius: softCornerRadius,
 				},
 				"&:nth-of-type(odd) > .timeline-item": {
 					gridColumn: "3/4",
 					justifySelf: "end",
+					borderTopLeftRadius: softCornerRadius,
 				},
 				"&::before": {
 					content: '""',
 					display: { xs: "none", lg: "block" },
 					position: "absolute",
-					border: `1px solid ${theme.vars.palette.primary.solidBg}`,
+					border: `1px solid ${theme.vars.palette.primary.solidBg} `,
 					mx: "auto",
 					backgroundColor: theme.vars.palette.primary.solidBg,
 					width: "10px",
@@ -56,11 +66,14 @@ export default function TimelineItem({
 		>
 			<Card
 				className={"timeline-item"}
-				variant="outlined"
-				sx={{
+				variant="soft"
+				sx={(theme) => ({
 					position: "relative",
+					overflow: "hidden",
+					boxShadow: getShadow(theme),
 					width: { xs: "100%", sm: "450px" },
-				}}
+					border: `1px solid ${theme.vars.palette.neutral.outlinedBorder}`,
+				})}
 			>
 				{imgUrl && (
 					<CardOverflow>
@@ -77,7 +90,11 @@ export default function TimelineItem({
 				)}
 				<CardOverflow variant="plain">
 					<CardContent
-						sx={{ flexDirection: "row", p: 0, justifyContent: "space-between" }}
+						sx={{
+							flexDirection: "row",
+							px: "1.5rem",
+							justifyContent: "space-between",
+						}}
 					>
 						<Typography level={"title-sm"}>{title}</Typography>
 						<Divider orientation="vertical" inset="none" />
